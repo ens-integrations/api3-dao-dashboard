@@ -75,6 +75,7 @@
     "react-router-dom": "^5.3.4",
     "react-toastify": "^7.0.4",
     "viem": "^1.21.4",
+    "viem-v2": "npm:viem@^2.57.16",
     "wagmi": "^1.4.13"
   },
   "devDependencies": {

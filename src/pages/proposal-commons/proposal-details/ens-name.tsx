@@ -1,4 +1,5 @@
-import { Address, useEnsName } from 'wagmi';
+import { Address } from 'wagmi';
+import { useEnsName } from '../../../hooks/use-ens-name';
 
 export function EnsName(props: { address: Address }) {
   const { address } = props;

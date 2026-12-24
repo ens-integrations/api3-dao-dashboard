@@ -73,6 +73,9 @@ importers:
       viem:
         specifier: ^1.21.4
         version: 1.21.4(typescript@5.9.3)(zod@3.22.4)
+      viem-v2:
+        specifier: npm:viem@^2.57.16
+        version: viem@2.57.16(typescript@5.9.3)(zod@3.22.4)
       wagmi:
         specifier: ^1.4.13
         version: 1.4.13(@types/react@18.3.31)(immer@9.0.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3)(viem@1.21.4(typescript@5.9.3)(zod@3.22.4))(zod@3.22.4)
@@ -2574,7 +2577,7 @@ packages:
     engines: {node: '>= 8'}
 
   api3-dao@https://codeload.github.com/api3dao/api3-dao/tar.gz/0b8bb17fbda0161d5d9fff00ed4562b91cc27af6:
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/api3dao/api3-dao/tar.gz/0b8bb17fbda0161d5d9fff00ed4562b91cc27af6}
+    resolution: {gitHosted: true, integrity: sha512-Nz3cobH0Q2fbQAjhXNX4umem5UjsRmsoXXRwgZbo5wQR1iqFwS7BB1X/XJw5LK2ocXDCba2CQDmLy7xCiKX+CQ==, tarball: https://codeload.github.com/api3dao/api3-dao/tar.gz/0b8bb17fbda0161d5d9fff00ed4562b91cc27af6}
     version: 0.1.0
 
   arch@3.0.0:

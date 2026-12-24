@@ -2,9 +2,28 @@
  * Source: https://wagmi.sh/react/ethers-adapters
  */
 import { type PublicClient, usePublicClient, type WalletClient, useWalletClient } from 'wagmi';
-import { providers } from 'ethers';
+import { providers, utils } from 'ethers';
 import { type HttpTransport } from 'viem';
+import { mainnet } from 'wagmi/chains';
 import { useMemo } from 'react';
+import { lookupEnsAddress, resolveEnsName } from './ens';
+
+/**
+ * Makes the ENS methods of the ethers provider go through the ENS Universal Resolver. Ethers also calls "resolveName"
+ * internally with plain addresses (e.g. for every contract call), so those are left to the original implementation.
+ */
+export function withUniversalResolver<T extends providers.BaseProvider>(provider: T): T {
+  const resolveName = provider.resolveName.bind(provider);
+
+  provider.resolveName = async (nameOrPromise) => {
+    const name = await nameOrPromise;
+    if (typeof name !== 'string' || utils.isAddress(name) || utils.isHexString(name)) return resolveName(name);
+    return resolveEnsName(name);
+  };
+  provider.lookupAddress = async (address) => lookupEnsAddress(await address);
+
+  return provider;
+}
 
 export function publicClientToProvider(publicClient: PublicClient) {
   const { chain, transport } = publicClient;
@@ -27,7 +46,10 @@ export function publicClientToProvider(publicClient: PublicClient) {
  */
 export function useEthersProvider({ chainId }: { chainId?: number } = {}) {
   const publicClient = usePublicClient({ chainId });
-  return useMemo(() => publicClientToProvider(publicClient), [publicClient]);
+  return useMemo(() => {
+    const provider = publicClientToProvider(publicClient);
+    return publicClient.chain.id === mainnet.id ? withUniversalResolver(provider) : provider;
+  }, [publicClient]);
 }
 
 export function walletClientToSigner(walletClient: WalletClient) {

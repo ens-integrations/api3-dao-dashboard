@@ -2577,7 +2577,7 @@ packages:
     engines: {node: '>= 8'}
 
   api3-dao@https://codeload.github.com/api3dao/api3-dao/tar.gz/0b8bb17fbda0161d5d9fff00ed4562b91cc27af6:
-    resolution: {gitHosted: true, integrity: sha512-Nz3cobH0Q2fbQAjhXNX4umem5UjsRmsoXXRwgZbo5wQR1iqFwS7BB1X/XJw5LK2ocXDCba2CQDmLy7xCiKX+CQ==, tarball: https://codeload.github.com/api3dao/api3-dao/tar.gz/0b8bb17fbda0161d5d9fff00ed4562b91cc27af6}
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/api3dao/api3-dao/tar.gz/0b8bb17fbda0161d5d9fff00ed4562b91cc27af6}
     version: 0.1.0
 
   arch@3.0.0:

@@ -10,7 +10,7 @@ const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 export const useEnsName = ({ address, enabled = true }: { address: Address; enabled?: boolean }) => {
   const chainId = useChainId();
 
-  return useQuery(['ens-name', address], () => lookupEnsAddress(address), {
+  return useQuery(['ens-name', address, chainId], () => lookupEnsAddress(address), {
     enabled: Boolean(enabled && address && chainId === mainnet.id),
     staleTime: ONE_DAY_MS,
   });

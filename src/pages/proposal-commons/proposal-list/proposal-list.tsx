@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Address, useEnsName } from 'wagmi';
+import { Address } from 'wagmi';
 import { BigNumber } from 'ethers';
 import classNames from 'classnames';
 import { NavLink } from 'react-router-dom';
@@ -15,6 +15,7 @@ import { voteSliderSelector } from '../../../logic/proposals/selectors';
 import ProposalTag from '../proposal-tag';
 import styles from './proposal-list.module.scss';
 import ProposalStatus from './proposal-status/proposal-status';
+import { useEnsName } from '../../../hooks/use-ens-name';
 
 interface Props {
   // Proposals should be sorted by priority (the topmost proposal in the list has index 0). Or undefined if user is not

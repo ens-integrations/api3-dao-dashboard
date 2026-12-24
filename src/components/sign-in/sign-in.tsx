@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import classNames from 'classnames';
-import { Address, useDisconnect, useEnsName, useSwitchNetwork } from 'wagmi';
+import { Address, useDisconnect, useSwitchNetwork } from 'wagmi';
 import { useChainData } from '../../chain-data';
 import { abbrStr } from '../../chain-data/helpers';
 import ConnectButton from '../connect-button';
@@ -13,6 +13,7 @@ import DisconnectIcon from './disconnect-icon';
 import Button from '../button';
 import { ExclamationTriangleFillIcon } from '../icons';
 import { useWindowDimensions } from '../../hooks/use-window-dimensions';
+import { useEnsName } from '../../hooks/use-ens-name';
 
 type Props = {
   dark?: boolean;
